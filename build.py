@@ -7,14 +7,17 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
-NAV_ITEMS = [
-    ("Duchampian News & Views", "duchampian-news-views.html"),
-    ("Duchampian Images", "duchampian-images.html"),
-    ("About Us", "about-us.html"),
-    ("Duchamp Artworks", "duchamp-artworks.html"),
-    ("Duchamp Books", "duchamp-books.html"),
-    ("Duchamp Videos", "duchamp-videos.html"),
+NAV_LEFT = [
+    ("Duchampian", "News & Views", "duchampian-news-views.html"),
+    ("Duchampian", "Images", "duchampian-images.html"),
+    ("Duchampian", "About us", "about-us.html"),
 ]
+NAV_RIGHT = [
+    ("Duchamp", "Artworks", "duchamp-artworks.html"),
+    ("Duchamp", "Books", "duchamp-books.html"),
+    ("Duchamp", "Videos", "duchamp-videos.html"),
+]
+NAV_ITEMS = [(f"{a} {b}", href) for a, b, href in NAV_LEFT + NAV_RIGHT]
 
 FOOTER_ITEMS = [
     ("Duchampian News & Views", "duchampian-news-views.html"),
@@ -48,40 +51,57 @@ def head(title, description):
 
 
 def header(active_href):
-    nav_links = "\n".join(
-        f'<li><a href="{href}"{" aria-current=\"page\"" if href == active_href else ""}>{label}</a></li>'
-        for label, href in NAV_ITEMS
-    )
+    def render(items, with_dividers):
+        parts = []
+        for i, (eyebrow, label, href) in enumerate(items):
+            current = ' aria-current="page"' if href == active_href else ''
+            parts.append(
+                f'<li><a href="{href}"{current}>'
+                f'<span class="nav-eyebrow">{eyebrow}</span>'
+                f'<span class="nav-label">{label}</span>'
+                f'</a></li>'
+            )
+            if with_dividers and i < len(items) - 1:
+                parts.append('<li class="nav-divider" aria-hidden="true"></li>')
+        return "\n".join(parts)
+
     return f"""<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <img src="assets/img/header-logo.png" alt="Marcelduchamp.net logo">
-      <div class="brand-text">
-        <h1>Marcelduchamp.net</h1>
-        <p>Marcel Duchamp World Community &mdash; Dada &mdash; Surrealism &mdash; Art Work</p>
-      </div>
-    </a>
-
-    <button class="menu-toggle" aria-expanded="false">Menu</button>
-
-    <nav class="main-nav" aria-label="Primary">
+  <div class="header-top">
+    <nav class="main-nav nav-left" aria-label="Primary">
       <ul>
-        {nav_links}
+        {render(NAV_LEFT, True)}
       </ul>
     </nav>
 
-    <div class="header-tools">
-      <div class="social-icons">
-        <a href="#" aria-label="Facebook"><img src="assets/img/icon-facebook.png" alt=""></a>
-        <a href="#" aria-label="Twitter / X"><img src="assets/img/icon-twitter.png" alt=""></a>
-        <a href="#" aria-label="Instagram"><img src="assets/img/icon-instagram.png" alt=""></a>
+    <a class="brand" href="index.html">
+      <img src="assets/img/header-logo.png" alt="Marcelduchamp.net logo">
+      <div class="brand-text">
+        <h1>Marcel Duchamp.Net</h1>
+        <p>Marcel Duchamp World Community</p>
       </div>
-      <form class="search-form" role="search" action="#" method="get">
-        <label class="skip-link" for="s">Search</label>
-        <input id="s" type="search" name="s" placeholder="Search &hellip;">
-        <button type="submit">Go</button>
-      </form>
+    </a>
+    <div class="brand-bump" aria-hidden="true"></div>
+
+    <nav class="main-nav nav-right" aria-label="Secondary">
+      <ul>
+        {render(NAV_RIGHT, False)}
+      </ul>
+    </nav>
+
+    <button class="menu-toggle" aria-expanded="false">Menu</button>
+  </div>
+
+  <div class="header-bottom">
+    <div class="social-icons">
+      <a href="#" aria-label="Facebook"><img src="assets/img/icon-facebook.png" alt=""></a>
+      <a href="#" aria-label="Twitter / X"><img src="assets/img/icon-twitter.png" alt=""></a>
+      <a href="#" aria-label="Instagram"><img src="assets/img/icon-instagram.png" alt=""></a>
     </div>
+    <form class="search-form" role="search" action="#" method="get">
+      <label class="skip-link" for="s">Search</label>
+      <input id="s" type="search" name="s" placeholder="Search &hellip;">
+      <button type="submit">Go</button>
+    </form>
   </div>
 </header>
 """
@@ -91,14 +111,20 @@ def footer():
     items = "\n".join(f'<li><a href="{href}">{label}</a></li>' for label, href in FOOTER_ITEMS)
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
+    <a class="footer-brand" href="index.html">
+      <img src="assets/img/header-logo.png" alt="Marcelduchamp.net logo">
+    </a>
     <ul class="footer-grid">
       {items}
     </ul>
     <p class="footer-bottom">Copyright &copy; <span id="year"></span> Marcelduchamp.net. All Rights Reserved.</p>
   </div>
 </footer>
+"""
 
-<div id="lightbox" class="lightbox">
+
+def closing_scripts():
+    return """<div id="lightbox" class="lightbox">
   <div class="lightbox-inner"></div>
 </div>
 
@@ -121,7 +147,15 @@ def page_header(eyebrow, title, description):
 
 
 def write(filename, title, description, active_href, body):
-    html = head(title, description) + header(active_href) + '<main id="main">' + body + '</main>' + footer()
+    html = (
+        head(title, description)
+        + '<div class="site-card">'
+        + header(active_href)
+        + '<main id="main">' + body + '</main>'
+        + footer()
+        + '</div>'
+        + closing_scripts()
+    )
     path = os.path.join(ROOT, filename)
     with open(path, 'w', encoding='utf-8') as f:
         f.write(html)
@@ -134,13 +168,6 @@ def write(filename, title, description, active_href, body):
 def homepage():
     body = """
 <div class="wrap">
-  <div class="intro-block">
-    <h2>Marcel Duchamp World Community</h2>
-    <p>A neutral, unbiased meeting place for the international community of people interested
-    in Marcel Duchamp studies &mdash; news, events, publications, and papers related to Duchamp
-    and his circle of friends in Dada and Surrealism.</p>
-  </div>
-
   <div class="home-grid">
 
     <div class="home-col">
@@ -226,14 +253,20 @@ def homepage():
       <section>
         <p class="eyebrow">Image of the Day <a class="view-all" href="duchampian-images.html">view all</a></p>
         <div class="slider" data-slider>
-          <img class="is-active" src="assets/img/gallery-1.jpg" alt="Duchamp archival image, 1">
-          <img src="assets/img/gallery-2.jpg" alt="Duchamp archival image, 2">
-          <img src="assets/img/gallery-3.jpg" alt="Duchamp archival image, 3">
-          <img src="assets/img/gallery-4.jpg" alt="Duchamp archival image, 4">
+          <img class="is-active" src="assets/img/gallery-1.jpg" alt="Duchamp archival image, 1" data-caption="Duchampian Images archive, no. 1">
+          <img src="assets/img/gallery-2.jpg" alt="Duchamp archival image, 2" data-caption="Duchampian Images archive, no. 2">
+          <img src="assets/img/gallery-3.jpg" alt="Duchamp archival image, 3" data-caption="Duchampian Images archive, no. 3">
+          <img src="assets/img/gallery-4.jpg" alt="Duchamp archival image, 4" data-caption="Duchampian Images archive, no. 4">
           <button class="slider-btn prev" aria-label="Previous image">&lsaquo;</button>
           <button class="slider-btn next" aria-label="Next image">&rsaquo;</button>
-          <div class="slider-dots"></div>
         </div>
+        <p class="slider-caption" data-slider-caption>Duchampian Images archive, no. 1</p>
+        <ul class="thumb-strip" data-slider-thumbs>
+          <li><button class="is-active" data-index="0"><img src="assets/img/gallery-1.jpg" alt=""></button></li>
+          <li><button data-index="1"><img src="assets/img/gallery-2.jpg" alt=""></button></li>
+          <li><button data-index="2"><img src="assets/img/gallery-3.jpg" alt=""></button></li>
+          <li><button data-index="3"><img src="assets/img/gallery-4.jpg" alt=""></button></li>
+        </ul>
       </section>
 
       <section>

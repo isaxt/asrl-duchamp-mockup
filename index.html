@@ -11,52 +11,53 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <img src="assets/img/header-logo.png" alt="Marcelduchamp.net logo">
-      <div class="brand-text">
-        <h1>Marcelduchamp.net</h1>
-        <p>Marcel Duchamp World Community &mdash; Dada &mdash; Surrealism &mdash; Art Work</p>
-      </div>
-    </a>
-
-    <button class="menu-toggle" aria-expanded="false">Menu</button>
-
-    <nav class="main-nav" aria-label="Primary">
+<div class="site-card"><header class="site-header">
+  <div class="header-top">
+    <nav class="main-nav nav-left" aria-label="Primary">
       <ul>
-        <li><a href="duchampian-news-views.html">Duchampian News & Views</a></li>
-<li><a href="duchampian-images.html">Duchampian Images</a></li>
-<li><a href="about-us.html">About Us</a></li>
-<li><a href="duchamp-artworks.html">Duchamp Artworks</a></li>
-<li><a href="duchamp-books.html">Duchamp Books</a></li>
-<li><a href="duchamp-videos.html">Duchamp Videos</a></li>
+        <li><a href="duchampian-news-views.html"><span class="nav-eyebrow">Duchampian</span><span class="nav-label">News & Views</span></a></li>
+<li class="nav-divider" aria-hidden="true"></li>
+<li><a href="duchampian-images.html"><span class="nav-eyebrow">Duchampian</span><span class="nav-label">Images</span></a></li>
+<li class="nav-divider" aria-hidden="true"></li>
+<li><a href="about-us.html"><span class="nav-eyebrow">Duchampian</span><span class="nav-label">About us</span></a></li>
       </ul>
     </nav>
 
-    <div class="header-tools">
-      <div class="social-icons">
-        <a href="#" aria-label="Facebook"><img src="assets/img/icon-facebook.png" alt=""></a>
-        <a href="#" aria-label="Twitter / X"><img src="assets/img/icon-twitter.png" alt=""></a>
-        <a href="#" aria-label="Instagram"><img src="assets/img/icon-instagram.png" alt=""></a>
+    <a class="brand" href="index.html">
+      <img src="assets/img/header-logo.png" alt="Marcelduchamp.net logo">
+      <div class="brand-text">
+        <h1>Marcel Duchamp.Net</h1>
+        <p>Marcel Duchamp World Community</p>
       </div>
-      <form class="search-form" role="search" action="#" method="get">
-        <label class="skip-link" for="s">Search</label>
-        <input id="s" type="search" name="s" placeholder="Search &hellip;">
-        <button type="submit">Go</button>
-      </form>
+    </a>
+    <div class="brand-bump" aria-hidden="true"></div>
+
+    <nav class="main-nav nav-right" aria-label="Secondary">
+      <ul>
+        <li><a href="duchamp-artworks.html"><span class="nav-eyebrow">Duchamp</span><span class="nav-label">Artworks</span></a></li>
+<li><a href="duchamp-books.html"><span class="nav-eyebrow">Duchamp</span><span class="nav-label">Books</span></a></li>
+<li><a href="duchamp-videos.html"><span class="nav-eyebrow">Duchamp</span><span class="nav-label">Videos</span></a></li>
+      </ul>
+    </nav>
+
+    <button class="menu-toggle" aria-expanded="false">Menu</button>
+  </div>
+
+  <div class="header-bottom">
+    <div class="social-icons">
+      <a href="#" aria-label="Facebook"><img src="assets/img/icon-facebook.png" alt=""></a>
+      <a href="#" aria-label="Twitter / X"><img src="assets/img/icon-twitter.png" alt=""></a>
+      <a href="#" aria-label="Instagram"><img src="assets/img/icon-instagram.png" alt=""></a>
     </div>
+    <form class="search-form" role="search" action="#" method="get">
+      <label class="skip-link" for="s">Search</label>
+      <input id="s" type="search" name="s" placeholder="Search &hellip;">
+      <button type="submit">Go</button>
+    </form>
   </div>
 </header>
 <main id="main">
 <div class="wrap">
-  <div class="intro-block">
-    <h2>Marcel Duchamp World Community</h2>
-    <p>A neutral, unbiased meeting place for the international community of people interested
-    in Marcel Duchamp studies &mdash; news, events, publications, and papers related to Duchamp
-    and his circle of friends in Dada and Surrealism.</p>
-  </div>
-
   <div class="home-grid">
 
     <div class="home-col">
@@ -142,14 +143,20 @@
       <section>
         <p class="eyebrow">Image of the Day <a class="view-all" href="duchampian-images.html">view all</a></p>
         <div class="slider" data-slider>
-          <img class="is-active" src="assets/img/gallery-1.jpg" alt="Duchamp archival image, 1">
-          <img src="assets/img/gallery-2.jpg" alt="Duchamp archival image, 2">
-          <img src="assets/img/gallery-3.jpg" alt="Duchamp archival image, 3">
-          <img src="assets/img/gallery-4.jpg" alt="Duchamp archival image, 4">
+          <img class="is-active" src="assets/img/gallery-1.jpg" alt="Duchamp archival image, 1" data-caption="Duchampian Images archive, no. 1">
+          <img src="assets/img/gallery-2.jpg" alt="Duchamp archival image, 2" data-caption="Duchampian Images archive, no. 2">
+          <img src="assets/img/gallery-3.jpg" alt="Duchamp archival image, 3" data-caption="Duchampian Images archive, no. 3">
+          <img src="assets/img/gallery-4.jpg" alt="Duchamp archival image, 4" data-caption="Duchampian Images archive, no. 4">
           <button class="slider-btn prev" aria-label="Previous image">&lsaquo;</button>
           <button class="slider-btn next" aria-label="Next image">&rsaquo;</button>
-          <div class="slider-dots"></div>
         </div>
+        <p class="slider-caption" data-slider-caption>Duchampian Images archive, no. 1</p>
+        <ul class="thumb-strip" data-slider-thumbs>
+          <li><button class="is-active" data-index="0"><img src="assets/img/gallery-1.jpg" alt=""></button></li>
+          <li><button data-index="1"><img src="assets/img/gallery-2.jpg" alt=""></button></li>
+          <li><button data-index="2"><img src="assets/img/gallery-3.jpg" alt=""></button></li>
+          <li><button data-index="3"><img src="assets/img/gallery-4.jpg" alt=""></button></li>
+        </ul>
       </section>
 
       <section>
@@ -201,6 +208,9 @@
 </div>
 </main><footer class="site-footer">
   <div class="wrap footer-inner">
+    <a class="footer-brand" href="index.html">
+      <img src="assets/img/header-logo.png" alt="Marcelduchamp.net logo">
+    </a>
     <ul class="footer-grid">
       <li><a href="duchampian-news-views.html">Duchampian News & Views</a></li>
 <li><a href="duchampian-images.html">Duchampian Images</a></li>
@@ -216,8 +226,7 @@
     <p class="footer-bottom">Copyright &copy; <span id="year"></span> Marcelduchamp.net. All Rights Reserved.</p>
   </div>
 </footer>
-
-<div id="lightbox" class="lightbox">
+</div><div id="lightbox" class="lightbox">
   <div class="lightbox-inner"></div>
 </div>
 

@@ -15,6 +15,9 @@ document.addEventListener('DOMContentLoaded', function () {
   if (slider) {
     var slides = Array.prototype.slice.call(slider.querySelectorAll('img'));
     var dotsWrap = slider.querySelector('.slider-dots');
+    var captionEl = document.querySelector('[data-slider-caption]');
+    var thumbsWrap = document.querySelector('[data-slider-thumbs]');
+    var thumbButtons = thumbsWrap ? Array.prototype.slice.call(thumbsWrap.querySelectorAll('button')) : [];
     var current = 0;
     var timer;
 
@@ -26,6 +29,12 @@ document.addEventListener('DOMContentLoaded', function () {
         Array.prototype.forEach.call(dotsWrap.children, function (dot, idx) {
           dot.classList.toggle('is-active', idx === i);
         });
+      }
+      thumbButtons.forEach(function (btn, idx) {
+        btn.classList.toggle('is-active', idx === i);
+      });
+      if (captionEl && slides[i]) {
+        captionEl.textContent = slides[i].getAttribute('data-caption') || slides[i].alt || '';
       }
       current = i;
     }
@@ -47,6 +56,10 @@ document.addEventListener('DOMContentLoaded', function () {
         dotsWrap.appendChild(dot);
       });
     }
+
+    thumbButtons.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () { show(idx); restart(); });
+    });
 
     var prevBtn = slider.querySelector('.slider-btn.prev');
     var nextBtn = slider.querySelector('.slider-btn.next');
