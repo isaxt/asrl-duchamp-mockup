@@ -74,13 +74,13 @@ def header(active_href):
     </nav>
 
     <a class="brand" href="index.html">
+      <div class="brand-bump" aria-hidden="true"></div>
       <img src="assets/img/header-logo.png" alt="Marcelduchamp.net logo">
       <div class="brand-text">
         <h1>Marcel Duchamp.Net</h1>
         <p>Marcel Duchamp World Community</p>
       </div>
     </a>
-    <div class="brand-bump" aria-hidden="true"></div>
 
     <nav class="main-nav nav-right" aria-label="Secondary">
       <ul>
